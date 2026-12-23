@@ -45,8 +45,21 @@ export default function ScratchCover({ alt }) {
     Promise.all([ladda(OMSLAG), ladda(LAGER)]).then(([om, la]) => {
       if (avbruten) return;
       const cv = ytan.current, fc = flagYta.current, W = om.naturalWidth, H = om.naturalHeight;
-      cv.width = W; cv.height = H;
-      const x = cv.getContext('2d', { willReadFrequently: true });
+      // allt räknas på en arbetsyta i full upplösning; den synliga ytan får exakt sin skärmstorlek
+      // och skalas ned med hög kvalitet, annars blir omslaget pixligt när det visas litet
+      const arb = document.createElement('canvas'); arb.width = W; arb.height = H;
+      const vx = cv.getContext('2d');
+      let visaPa = false;
+      const visa = () => {
+        visaPa = false;
+        const dpr = Math.min(3, devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+        if (!w || !h) return;
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        vx.imageSmoothingEnabled = true; vx.imageSmoothingQuality = 'high'; vx.drawImage(arb, 0, 0, w, h);
+      };
+      const visaSnart = () => { if (!visaPa) { visaPa = true; requestAnimationFrame(visa); } };
+      const ro = new ResizeObserver(visaSnart); ro.observe(cv);
+      const x = arb.getContext('2d', { willReadFrequently: true });
       x.drawImage(la, 0, 0, W, H); const M = x.getImageData(0, 0, W, H).data;
       x.drawImage(om, 0, 0, W, H); const bild = x.getImageData(0, 0, W, H), O = new Uint8ClampedArray(bild.data), ut = bild.data;
 
@@ -76,6 +89,7 @@ export default function ScratchCover({ alt }) {
           ut[p] = br + (gr - br) * ny; ut[p + 1] = bg + (gg - bg) * ny; ut[p + 2] = bb + (gb - bb) * ny;
         }
         x.putImageData(bild, 0, 0, x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+        visaSnart();
       }
 
       // flagorna
@@ -137,7 +151,8 @@ export default function ScratchCover({ alt }) {
       const lamna = () => { sist = null; };
       cv.addEventListener('pointerdown', ner); cv.addEventListener('pointermove', dra); addEventListener('pointerup', upp);
       cv.addEventListener('pointercancel', upp); cv.addEventListener('pointerleave', lamna); addEventListener('resize', flagSkala);
-      rensa = () => { cv.removeEventListener('pointerdown', ner); cv.removeEventListener('pointermove', dra); removeEventListener('pointerup', upp); cv.removeEventListener('pointercancel', upp); cv.removeEventListener('pointerleave', lamna); removeEventListener('resize', flagSkala); };
+      visaSnart();
+      rensa = () => { ro.disconnect(); cv.removeEventListener('pointerdown', ner); cv.removeEventListener('pointermove', dra); removeEventListener('pointerup', upp); cv.removeEventListener('pointercancel', upp); cv.removeEventListener('pointerleave', lamna); removeEventListener('resize', flagSkala); };
       cv.andel = () => bort / svartSum; // för test
       setKlar(true);
     }).catch(() => { /* bilderna laddade inte: den vanliga omslagsbilden står kvar */ });
