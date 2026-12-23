@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import './App.css'
 import CookieConsent from './CookieConsent'
 import NewsletterSearch from './components/NewsletterSearch'
+import ScratchCover from './components/ScratchCover'
 
 function App() {
   const fallbackNewsletters = [
@@ -135,15 +136,9 @@ function App() {
 
           {/* Featured: kommande bok */}
           <div className="book-feature">
-            <a
-              href="https://www.adlibris.com/sv/bok/psykologin-bakom-pengarna-sa-sparar-investerar-och-spenderar-du-for-ett-rikare-liv-9789178878031"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="book-feature-cover"
-              aria-label="Förbeställ Psykologin bakom pengarna på Adlibris"
-            >
-              <img src="/images/psykologin-bakom-pengarna.jpg" alt="Omslag: Psykologin bakom pengarna av Niklas Laninge" />
-            </a>
+            <div className="book-feature-cover">
+              <ScratchCover alt="Omslag: Psykologin bakom pengarna av Niklas Laninge" />
+            </div>
 
             <div className="book-feature-body">
               <span className="book-feature-badge">Ny bok · 29 december 2026</span>
