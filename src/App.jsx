@@ -146,7 +146,7 @@ function App() {
             </a>
 
             <div className="book-feature-body">
-              <span className="book-feature-badge">Ny bok · 7 januari 2027</span>
+              <span className="book-feature-badge">Ny bok · 29 december 2026</span>
               <h3 className="book-feature-title">Psykologin bakom pengarna</h3>
               <p className="book-feature-subtitle">Så sparar, investerar och spenderar du för ett rikare liv</p>
 
@@ -169,10 +169,10 @@ function App() {
                 >
                   Förbeställ på Adlibris
                 </a>
-                <span className="book-feature-note">Boken skickas så fort den släpps den 7 januari 2027.</span>
+                <span className="book-feature-note">Boken skickas så fort den släpps den 29 december.</span>
               </div>
 
-              <p className="book-feature-meta">Bonnier Fakta · Kartonnage · 200 sidor · ISBN 978-91-7887-803-1</p>
+              <p className="book-feature-meta">Bonnier Fakta · Kartonnage · 236 sidor · ISBN 978-91-7887-803-1</p>
             </div>
           </div>
 
